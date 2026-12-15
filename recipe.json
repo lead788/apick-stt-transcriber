@@ -1,0 +1,65 @@
+{
+  "id": "apick-stt-transcriber",
+  "bin": "stt-transcriber",
+  "title": "음성 파일 받아쓰기",
+  "description": "녹음 파일(회의·인터뷰)을 텍스트로 변환해 .txt 로 저장합니다.",
+  "usage": "<오디오 파일 또는 폴더...>",
+  "input": {
+    "type": "file",
+    "normalize": "none"
+  },
+  "options": [
+    {
+      "name": "language",
+      "help": "언어 코드",
+      "default": "ko"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/stt",
+      "params": {
+        "language": "{opt.language}"
+      },
+      "files": {
+        "audio": "{input}"
+      },
+      "saveText": {
+        "path": [
+          "text",
+          "transcript",
+          "result"
+        ],
+        "ext": "txt"
+      },
+      "timeoutMs": 180000
+    }
+  ],
+  "columns": [
+    {
+      "name": "글자 수",
+      "path": [
+        "text",
+        "transcript",
+        "result"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "앞부분",
+      "path": [
+        "text",
+        "transcript",
+        "result"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    }
+  ]
+}
