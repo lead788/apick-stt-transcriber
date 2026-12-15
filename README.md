@@ -28,7 +28,7 @@ API 키는 [apick.app](https://apick.app) 가입 후 마이페이지에서 발�
 ## 사용법
 
 ```bash
-python stt-transcriber.py ./images --outdir out
+python stt-transcriber.py ./audio --outdir out
 ```
 
 **입력** — 파일 경로를 여러 개 넘기거나, 폴더를 넘기면 이미지·PDF·음성 파일을 모두 처리합니다.
